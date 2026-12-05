@@ -202,7 +202,14 @@ footer{padding:28px 0;color:var(--muted);font-size:.92rem;border-top:1px solid v
   body{padding-bottom:74px}
 }
 .ck{position:fixed;left:12px;right:12px;bottom:12px;z-index:50;max-width:560px;margin:0 auto;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.18);font-size:.92rem}
-.ck div{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.ck p+p{margin-top:6px}
+.ck-btns{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.ck-set{display:grid;gap:8px;margin-top:12px}
+.ck-set label{display:flex;gap:10px;align-items:center;justify-content:flex-start;margin:0;font-weight:600;text-align:left}
+.ck-set input{width:20px;height:20px;min-height:0;margin:0;padding:0;flex:none;accent-color:var(--cool)}
+.ck-set small{font-weight:400;margin-left:2px}
+.ck [hidden]{display:none!important}
+.ck-set small{color:var(--muted)}
 .ck .btn{padding:10px 16px;min-height:44px}
 @media(max-width:720px){.ck{bottom:86px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
@@ -302,10 +309,10 @@ footer{padding:28px 0;color:var(--muted);font-size:.92rem;border-top:1px solid v
 </div><div hidden><select id="svc"><option value="klima">k</option><option value="solklima">s</option><option value="fve">f</option><option value="tc">t</option><option value="elektro">e</option></select><input type="range" id="rng"><span id="rl"></span><span id="price"></span></div></section>
 
 <dialog id="wkExit" class="wk-exit">
+  <button type="button" class="wk-x" id="wkExitNo" aria-label="Zavrieť">×</button>
   <h3>Počkajte, ešte neodchádzajte 👋</h3>
   <p>Za 30 sekúnd zistíte, koľko by ste ušetrili na energiách. Bez záväzkov.</p>
   <button type="button" class="btn" id="wkExitGo">Spočítať úsporu</button>
-  <button type="button" class="wk-link" id="wkExitNo">Nie, ďakujem</button>
 </dialog>
 
 
@@ -350,7 +357,11 @@ footer{padding:28px 0;color:var(--muted);font-size:.92rem;border-top:1px solid v
 .wk-note{font-size:.8rem;color:var(--muted);margin-top:10px}
 .wk-exit{border:0;border-radius:18px;padding:28px;max-width:420px;width:calc(100% - 32px);text-align:center;background:var(--surface);color:var(--ink)}
 .wk-exit::backdrop{background:rgba(0,0,0,.5)}
-.wk-exit h3{font-size:1.5rem;margin-bottom:8px}
+.wk-exit{position:fixed}
+.wk-x{position:absolute;top:8px;right:10px;width:40px;height:40px;border:0;background:none;color:var(--muted);font-size:1.8rem;line-height:1;cursor:pointer;border-radius:50%}
+.wk-x:hover{background:var(--line)}
+.wk-exit h3{font-size:1.5rem;margin-bottom:8px;padding:0 28px}
+.wk-x:focus:not(:focus-visible){outline:none}
 .wk-exit p{color:var(--muted)}
 .wk-exit .btn{width:100%;margin-top:18px}
 @media(max-width:520px){.wk-calc{padding:18px}.wk-opts,.wk-grid{grid-template-columns:1fr}.wk-tab{font-size:.85rem}}
@@ -514,6 +525,7 @@ function exitPop(){if(shown||done()||st.step>0||!dlg.showModal)return;shown=true
 document.addEventListener("mouseout",function(e){if(!e.relatedTarget&&e.clientY<8)exitPop()});
 /* na mobile bez vyskakovacieho okna (Google penalizuje rušivé okná na mobile) – kalkulačka je v spodnej lište */
 $("wkExitNo").onclick=function(){dlg.close()};
+dlg.addEventListener("click",function(e){if(e.target===dlg)dlg.close()});
 $("wkExitGo").onclick=function(){dlg.close();$("cena").scrollIntoView({behavior:"smooth"})};
 window.WOLTRICH_API=C.apiUrl;
 /* ceny z Google tabuľky (hárok „Ceny“) – ak sa nenačítajú, platia ceny vyššie */
@@ -587,9 +599,20 @@ render();
   <a href="#cena" class="hl" data-ev="calc">🧮 Kalkulačka</a>
 </div>
 
-<div class="ck" id="ck" hidden role="dialog" aria-label="Súhlas s cookies">
-  <p>Používame cookies na meranie návštevnosti a zlepšovanie reklám. Nevyhnutné cookies sú vždy zapnuté. <a href="/ochrana-osobnych-udajov.html#cookies">Viac info</a></p>
-  <div><button type="button" class="btn" id="ckYes">Súhlasím</button><button type="button" class="btn ghost" id="ckNo">Len nevyhnutné</button></div>
+<div class="ck" id="ck" hidden role="dialog" aria-labelledby="ckT">
+  <p id="ckT"><b>🍪 Cookies</b></p>
+  <p>Na fungovanie webu používame nevyhnutné cookies. S vaším súhlasom použijeme aj analytické cookies (meranie návštevnosti) a marketingové cookies (zobrazovanie relevantných reklám). <a href="/ochrana-osobnych-udajov.html#cookies">Viac informácií</a></p>
+  <div class="ck-set" id="ckSet" hidden>
+    <label><input type="checkbox" checked disabled> Nevyhnutné <small>vždy zapnuté</small></label>
+    <label><input type="checkbox" id="ckA"> Analytické <small>Google Analytics</small></label>
+    <label><input type="checkbox" id="ckM"> Marketingové <small>Meta (Facebook, Instagram)</small></label>
+  </div>
+  <div class="ck-btns">
+    <button type="button" class="btn" id="ckYes">Prijať všetky</button>
+    <button type="button" class="btn ghost" id="ckNo">Odmietnuť</button>
+    <button type="button" class="btn ghost" id="ckCfg">Nastavenia</button>
+    <button type="button" class="btn ghost" id="ckSave" hidden>Uložiť výber</button>
+  </div>
 </div>
 
 <script>
@@ -694,26 +717,33 @@ render();
   window.WOLTRICH_ATTR=function(){return a||{}};
 })();
 
-/* ===== Meranie: Google Analytics 4 + Meta Pixel – načíta sa LEN po súhlase s cookies =====
-   Doplňte ID a meranie sa zapne. Kým sú prázdne, nič sa nenačíta a lišta sa nezobrazí. */
+/* ===== Cookies + meranie: GA4 a Meta Pixel sa načítajú LEN po súhlase =====
+   Doplňte ID a meranie sa zapne podľa súhlasu návštevníka. */
 (function(){
   var GA4_ID="";      /* napr. "G-XXXXXXXXXX" */
   var PIXEL_ID="";    /* napr. "123456789012345" */
-  if(!GA4_ID&&!PIXEL_ID){var cb=document.getElementById("ckOpenW");if(cb)cb.hidden=true;return}
-  var K="wk_consent",ck=document.getElementById("ck");
-  function load(){
-    if(GA4_ID){var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id="+GA4_ID;document.head.appendChild(s);
+  var K="wk_consent2",$=function(i){return document.getElementById(i)},ck=$("ck");
+  var c=null;try{c=JSON.parse(localStorage.getItem(K)||"null")}catch(_){}
+  var loaded={};
+  function apply(){
+    if(!c)return;
+    if(c.a&&GA4_ID&&!loaded.a){loaded.a=1;var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id="+GA4_ID;document.head.appendChild(s);
       window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag("js",new Date());gtag("config",GA4_ID);}
-    if(PIXEL_ID){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");fbq("init",PIXEL_ID);fbq("track","PageView");}
-    document.querySelectorAll("[data-ev]").forEach(function(a){a.addEventListener("click",function(){
-      if(window.gtag)gtag("event","contact_click",{method:a.dataset.ev});if(window.fbq&&a.dataset.ev==="call")fbq("track","Contact",{method:a.dataset.ev});
-    })});
+    if(c.m&&PIXEL_ID&&!loaded.m){loaded.m=1;!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");fbq("init",PIXEL_ID);fbq("track","PageView");}
   }
-  var v=null;try{v=localStorage.getItem(K)}catch(_){}
-  if(v==="yes")load(); else if(v!=="no")ck.hidden=false;
-  document.getElementById("ckYes").onclick=function(){try{localStorage.setItem(K,"yes")}catch(_){};ck.hidden=true;load()};
-  document.getElementById("ckNo").onclick=function(){try{localStorage.setItem(K,"no")}catch(_){};ck.hidden=true};
-  document.getElementById("ckOpen").onclick=function(){ck.hidden=false};
+  function save(a,m){c={a:!!a,m:!!m,t:new Date().toISOString()};try{localStorage.setItem(K,JSON.stringify(c))}catch(_){};ck.hidden=true;
+    if((!a&&loaded.a)||(!m&&loaded.m))location.reload(); else apply();}
+  function open(cfg){ck.hidden=false;$("ckA").checked=!!(c&&c.a);$("ckM").checked=!!(c&&c.m);showCfg(cfg)}
+  function showCfg(on){$("ckSet").hidden=!on;$("ckSave").hidden=!on;$("ckCfg").hidden=on}
+  $("ckYes").onclick=function(){save(1,1)};
+  $("ckNo").onclick=function(){save(0,0)};
+  $("ckCfg").onclick=function(){showCfg(true)};
+  $("ckSave").onclick=function(){save($("ckA").checked,$("ckM").checked)};
+  $("ckOpen").onclick=function(){open(true)};
+  if(c)apply(); else open(false);
+  document.querySelectorAll("[data-ev]").forEach(function(a){a.addEventListener("click",function(){
+    if(window.gtag)gtag("event","contact_click",{method:a.dataset.ev});if(window.fbq&&a.dataset.ev==="call")fbq("track","Contact",{method:a.dataset.ev});
+  })});
 })();
 </script>
 </body>
