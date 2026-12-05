@@ -144,6 +144,10 @@ body[data-season="zima"] .hero{background:var(--hero-zima)}
 .row p{color:var(--muted);font-size:.97rem}
 .row button{align-self:flex-start;margin-top:6px;background:none;border:0;padding:6px 0;font:600 .95rem Figtree,sans-serif;color:var(--ink);text-decoration:underline;text-underline-offset:4px;cursor:pointer;min-height:40px}
 .row.wide{grid-column:1/-1}
+.row .more{align-self:flex-start;font-weight:600;text-underline-offset:4px;margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;padding:0;list-style:none}
+.chips a{display:inline-block;border:2px solid var(--line);border-radius:999px;padding:8px 14px;text-decoration:none;font-weight:600;font-size:.95rem;background:var(--surface)}
+.chips a:hover{border-color:var(--sun)}
 /* calc */
 #cena{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .calc{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:28px;align-items:start}
@@ -239,13 +243,13 @@ footer{padding:28px 0;color:var(--muted);font-size:.92rem;border-top:1px solid v
   <h2>Čo pre vás zmontujeme</h2>
   <p class="lead">Všetko z jednej ruky: od návrhu cez montáž až po revíziu a servis. Techniku vám aj predáme – vo veľkoobchode aj maloobchode.</p>
   <div class="svc">
-    <div class="row" style="--c:var(--cool)"><h3>Klimatizácie</h3><p>Nástenné aj multisplit systémy do bytov, domov a kancelárií. Tiché, úsporné, s možnosťou vykurovania.</p></div>
-    <div class="row" style="--c:var(--sun)"><h3>Solárne klimatizácie</h3><p>Klimatizácia, ktorá využíva energiu zo slnka. Čím viac svieti, tým menej platíte za chladenie.</p></div>
-    <div class="row" style="--c:var(--sun)"><h3>Fotovoltika</h3><p>Návrh, montáž a pripojenie panelov na strechu aj zem. Vybavíme pripojenie do siete a poradíme s dotáciou.</p></div>
-    <div class="row" style="--c:var(--warm)"><h3>Tepelné čerpadlá</h3><p>Vykurovanie a ohrev vody za zlomok ceny plynu či elektriny. Vhodné do novostavieb aj rekonštrukcií.</p></div>
-    <div class="row" style="--c:var(--cool)"><h3>Servis klimatizácií</h3><p>Pravidelné čistenie a dezinfekcia, kontrola tesnosti a doplnenie chladiva, diagnostika a opravy porúch. Servisujeme aj jednotky, ktoré sme nemontovali.</p></div>
+    <div class="row" style="--c:var(--cool)"><h3>Klimatizácie</h3><p>Nástenné aj multisplit systémy do bytov, domov a kancelárií. Tiché, úsporné, s možnosťou vykurovania.</p><a class="more" href="/klimatizacie/">Viac o klimatizáciách →</a></div>
+    <div class="row" style="--c:var(--sun)"><h3>Solárne klimatizácie</h3><p>Klimatizácia, ktorá využíva energiu zo slnka. Čím viac svieti, tým menej platíte za chladenie.</p><a class="more" href="/solarne-klimatizacie/">Viac o solárnych klímach →</a></div>
+    <div class="row" style="--c:var(--sun)"><h3>Fotovoltika</h3><p>Návrh, montáž a pripojenie panelov na strechu aj zem. Vybavíme pripojenie do siete a poradíme s dotáciou.</p><a class="more" href="/fotovoltika/">Viac o fotovoltike →</a></div>
+    <div class="row" style="--c:var(--warm)"><h3>Tepelné čerpadlá</h3><p>Vykurovanie a ohrev vody za zlomok ceny plynu či elektriny. Vhodné do novostavieb aj rekonštrukcií.</p><a class="more" href="/tepelne-cerpadla/">Viac o tepelných čerpadlách →</a></div>
+    <div class="row" style="--c:var(--cool)"><h3>Servis klimatizácií</h3><p>Pravidelné čistenie a dezinfekcia, kontrola tesnosti a doplnenie chladiva, diagnostika a opravy porúch. Servisujeme aj jednotky, ktoré sme nemontovali.</p><a class="more" href="/servis-klimatizacii/">Viac o servise →</a></div>
     <div class="row" style="--c:var(--warm)"><h3>Predaj – veľkoobchod aj maloobchod</h3><p>Klimatizácie, tepelné čerpadlá a solárne klimatizácie pre koncových zákazníkov aj montážne firmy. Poradíme s výberom, pre partnerov ponúkame veľkoobchodné ceny.</p></div>
-    <div class="row wide" style="--c:var(--ink)"><h3>Elektroinštalácie</h3><p>Nové rozvody, rekonštrukcie, rozvádzače, nabíjanie elektromobilov a revízne správy. Pracujeme čisto a podľa noriem.</p></div>
+    <div class="row wide" style="--c:var(--ink)"><h3>Elektroinštalácie</h3><p>Nové rozvody, rekonštrukcie, rozvádzače, nabíjanie elektromobilov a revízne správy. Pracujeme čisto a podľa noriem.</p><a class="more" href="/elektroinstalacie/">Viac o elektroinštaláciách →</a></div>
   </div>
 </div></section>
 
@@ -557,6 +561,12 @@ render();
     <details><summary>Dostanem revíznu správu?</summary><p>Áno. Po elektroinštalácii a pripojení fotovoltiky zabezpečíme revíziu a odovzdáme vám všetky doklady.</p></details>
     <details><summary>Pôsobíte aj v mojom okolí?</summary><p>Sme z Považskej Bystrice a montujeme v Trenčianskom, Žilinskom, Trnavskom a Bratislavskom kraji. Napíšte nám obec a povieme vám termín.</p></details>
   </div>
+</div></section>
+
+<section id="mesta"><div class="wrap">
+  <h2>Kde pôsobíme</h2>
+  <p class="lead">Sme z Považskej Bystrice a montujeme v Trenčianskom, Žilinskom, Trnavskom a Bratislavskom kraji.</p>
+  <ul class="chips"><li><a href="/povazska-bystrica/">Považská Bystrica</a></li><li><a href="/zilina/">Žilina</a></li><li><a href="/trencin/">Trenčín</a></li><li><a href="/trnava/">Trnava</a></li><li><a href="/bratislava/">Bratislava</a></li></ul>
 </div></section>
 
 <section id="kontakt"><div class="wrap">
