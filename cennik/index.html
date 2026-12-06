@@ -68,7 +68,8 @@
 <body>
 <header><div class="wrap bar">
   <a class="logo" href="/" aria-label="Woltrich – úvod"><span class="mark" aria-hidden="true"><i></i><b></b></span>WOLTRICH</a>
-  <nav><a href="/klimatizacie/">Klimatizácie</a><a href="/fotovoltika/">Fotovoltika</a><a href="/tepelne-cerpadla/">Tepelné čerpadlá</a><a href="/cennik/">Cenník</a><a href="/#cena">Kalkulačka</a><a class="tel" href="tel:+421952373209" data-ev="call">Zavolať</a></nav>
+  <button class="mtog" type="button" aria-expanded="false" aria-controls="mnav" onclick="var o=this.closest('header').classList.toggle('open');this.setAttribute('aria-expanded',o)"><span aria-hidden="true">☰</span> Menu</button>
+  <nav id="mnav" onclick="if(event.target.closest('a'))this.closest('header').classList.remove('open')"><a href="/klimatizacie/">Klimatizácie</a><a href="/fotovoltika/">Fotovoltika</a><a href="/tepelne-cerpadla/">Tepelné čerpadlá</a><a href="/cennik/">Cenník</a><a href="/#cena">Kalkulačka</a><a class="tel" href="tel:+421952373209" data-ev="call">Zavolať</a></nav>
 </div></header>
 <main>
 <div class="hero sub-hero"><div class="wrap">
