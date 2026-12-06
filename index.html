@@ -122,7 +122,7 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:va
 .mark b{background:url(/img/logo-color.webp) center/contain no-repeat}
 .hero{position:relative}
 .hero-mark{width:190px;margin-bottom:18px}
-@media(min-width:900px){.hero-mark{position:absolute;right:max(20px,calc(50% - 500px));top:50%;transform:translateY(-50%);width:400px;margin:0}}
+@media(min-width:1080px){.hero-mark{position:absolute;right:max(20px,calc(50% - 500px));top:50%;transform:translateY(-50%);width:400px;margin:0}}
 nav{display:flex;gap:20px;align-items:center}
 nav a{text-decoration:none;font-weight:500}
 nav a.tel{background:var(--sun);color:#12303B;padding:8px 14px;border-radius:8px;font-weight:600}
@@ -134,6 +134,7 @@ body[data-season="zima"] .hero{background:var(--hero-zima)}
 .toggle button{border:0;background:none;color:var(--ink);font:600 .95rem Figtree,sans-serif;padding:8px 18px;border-radius:999px;cursor:pointer;min-height:40px}
 .toggle button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
 .hero h1{font-size:clamp(2.2rem,7vw,4rem);font-weight:800;letter-spacing:-.02em;max-width:16ch}
+.hero .region{max-width:52ch;margin-top:14px}
 .hero .sub{font-size:1.15rem;max-width:52ch;margin:18px 0 28px;color:var(--ink)}
 .hero .cta{display:flex;gap:12px;flex-wrap:wrap}
 .facts{display:flex;gap:10px 28px;flex-wrap:wrap;margin-top:34px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-weight:500}
@@ -222,7 +223,7 @@ footer{padding:28px 0;color:var(--muted);font-size:.92rem;border-top:1px solid v
 <body data-season="leto">
 <header><div class="wrap bar">
   <a class="logo" href="#top" aria-label="Woltrich"><span class="mark" aria-hidden="true"><i></i><b></b></span>WOLTRICH</a>
-  <nav><a href="#sluzby">Služby</a><a href="#servis">Servis</a><a href="#realizacie">Realizácie</a><a href="#cena">Odhad ceny</a><a href="#postup">Postup</a><a href="#faq">Otázky</a><a class="tel" href="tel:+421952373209">Zavolať</a></nav>
+  <nav><a href="#sluzby">Služby</a><a href="#servis">Servis</a><a href="/cennik/">Cenník</a><a href="#realizacie">Realizácie</a><a href="#cena">Odhad ceny</a><a href="#postup">Postup</a><a href="#faq">Otázky</a><a class="tel" href="tel:+421952373209">Zavolať</a></nav>
 </div></header>
 
 <main id="top">
@@ -262,8 +263,8 @@ footer{padding:28px 0;color:var(--muted);font-size:.92rem;border-top:1px solid v
     <li>Diagnostika a opravy porúch</li>
     <li>Kontrola výkonu a odtoku kondenzátu</li>
   </ul>
-  <p class="srv-note">Cenu servisu vám povieme vopred podľa počtu a typu jednotiek.</p>
-  <div class="cta" style="margin-top:20px"><a class="btn" href="#kontakt" data-fs="servis">Objednať servis</a><a class="btn ghost" href="tel:+421952373209">Zavolať 0952 373 209</a></div>
+  <p class="srv-note">Prehľadné ceny servisu nájdete v <a href="/cennik/#servis">cenníku</a>.</p>
+  <div class="cta" style="margin-top:20px"><a class="btn" href="#kontakt" data-fs="servis">Objednať servis</a><a class="btn ghost" href="/cennik/#servis">Cenník servisu</a></div>
 </div></section>
 
 <section id="realizacie" style="background:var(--surface);border-top:1px solid var(--line)"><div class="wrap">
@@ -310,6 +311,7 @@ footer{padding:28px 0;color:var(--muted);font-size:.92rem;border-top:1px solid v
     <div class="wk-progress"><i id="wkBar"></i></div>
     <div id="wkSteps" aria-live="polite"></div>
   </div>
+  <p style="margin-top:18px;font-weight:600">Chcete radšej konkrétne ceny klím, fotovoltiky a tepelných čerpadiel? <a href="/cennik/">Pozrite si celý cenník →</a></p>
 </div><div hidden><select id="svc"><option value="klima">k</option><option value="solklima">s</option><option value="fve">f</option><option value="tc">t</option><option value="elektro">e</option></select><input type="range" id="rng"><span id="rl"></span><span id="price"></span></div></section>
 
 <dialog id="wkExit" class="wk-exit">
