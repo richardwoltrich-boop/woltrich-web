@@ -218,12 +218,15 @@ footer{padding:28px 0;color:var(--muted);font-size:.92rem;border-top:1px solid v
 .ck .btn{padding:10px 16px;min-height:44px}
 @media(max-width:720px){.ck{bottom:86px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.mtog{display:none}
+@media(max-width:720px){.bar{gap:8px}.logo{gap:6px;font-size:1.1rem}.logo .mark{width:54px;height:29px}nav a.tel{padding:8px 11px}.mtog{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:7px 10px;margin-left:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:600 .95rem Figtree,sans-serif;cursor:pointer}header.open .bar{flex-wrap:wrap}header.open nav{order:3;width:100%;flex-direction:column;align-items:stretch;gap:0;padding:4px 0 10px}header.open nav a:not(.tel){display:block;padding:13px 4px;border-top:1px solid var(--line);font-size:1.05rem}header.open nav a.tel{display:none}}
 </style>
 </head>
 <body data-season="leto">
 <header><div class="wrap bar">
   <a class="logo" href="#top" aria-label="Woltrich"><span class="mark" aria-hidden="true"><i></i><b></b></span>WOLTRICH</a>
-  <nav><a href="#sluzby">Služby</a><a href="#servis">Servis</a><a href="/cennik/">Cenník</a><a href="#realizacie">Realizácie</a><a href="#cena">Odhad ceny</a><a href="#postup">Postup</a><a href="#faq">Otázky</a><a class="tel" href="tel:+421952373209">Zavolať</a></nav>
+  <button class="mtog" type="button" aria-expanded="false" aria-controls="mnav" onclick="var o=this.closest('header').classList.toggle('open');this.setAttribute('aria-expanded',o)"><span aria-hidden="true">☰</span> Menu</button>
+  <nav id="mnav" onclick="if(event.target.closest('a'))this.closest('header').classList.remove('open')"><a href="#sluzby">Služby</a><a href="#servis">Servis</a><a href="/cennik/">Cenník</a><a href="#realizacie">Realizácie</a><a href="#cena">Odhad ceny</a><a href="#postup">Postup</a><a href="#faq">Otázky</a><a class="tel" href="tel:+421952373209">Zavolať</a></nav>
 </div></header>
 
 <main id="top">
