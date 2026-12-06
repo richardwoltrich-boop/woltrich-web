@@ -30,8 +30,9 @@
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px;margin-top:26px}
 .grid.k{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
 .pc{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
-.pimg{margin:0;position:relative;background:var(--line)}
+.pimg{margin:0;position:relative;background:#fff;border-bottom:1px solid var(--line)}
 .pimg img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+.pimg img.prod{object-fit:contain}
 .ill{position:absolute;left:8px;bottom:8px;background:rgba(18,48,59,.78);color:#fff;font-size:.72rem;padding:3px 8px;border-radius:6px}
 .pbody{padding:18px;display:flex;flex-direction:column;gap:10px;flex:1}
 .pbody .btn{margin-top:auto;text-align:center}
@@ -41,12 +42,13 @@
 .pz small{display:block;color:var(--muted);font-size:.85rem}
 .pb{font-weight:600;font-size:.95rem}
 .od{font-weight:600}
-.pt{width:100%;border-collapse:collapse;font-size:.9rem}
-.pt th,.pt td{padding:8px 4px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+.pt{width:100%;border-collapse:collapse;font-size:.88rem;table-layout:fixed}
+.pt th:first-child{width:17%}
+.pt th,.pt td{padding:8px 2px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
 .pt th:first-child{text-align:left;white-space:nowrap}
 .pt thead th{font-size:.78rem;color:var(--muted);font-weight:600}
 .pt td b{display:block;white-space:nowrap}
-.pt td small{display:block;color:var(--muted);font-size:.74rem;white-space:nowrap}
+.pt td small{display:block;color:var(--muted);font-size:.72rem;line-height:1.25}
 .pt td.hl b{color:var(--cool)}
 .box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:18px}
 .box h3{margin-bottom:8px}
@@ -81,19 +83,19 @@
   <h2>Klimatizácie</h2>
   <p class="lead">Každú klímu si môžete kúpiť samotnú, s montážnym setom (bez práce) alebo kompletne s montážou.</p>
   <div class="grid k"><article class="pc">
-  <figure class="pimg"><img src="/img/produkty/vivax.svg" alt="Vivax N-Design" width="400" height="300" loading="lazy"><span class="ill">ilustrácia – nahradíme oficiálnou fotkou výrobcu</span></figure>
+  <figure class="pimg"><img class="prod" src="/img/produkty/vivax.webp" alt="Vivax N-Design" width="800" height="500" loading="lazy"></figure>
   <div class="pbody"><h3>Vivax N-Design</h3><p class="tag">Výhodná voľba · záruka 5 rokov</p>
   <table class="pt"><thead><tr><th>Výkon</th><th>Samotná klíma</th><th>So setom</th><th>S montážou</th></tr></thead><tbody><tr><th scope="row">2,5 kW</th><td><b>559 €</b><small>od 4. 1.: 609 €</small></td><td><b>658 €</b><small>od 4. 1.: 708 €</small></td><td class="hl"><b>1 009 €</b><small>od 4. 1.: 1 099 €</small></td></tr><tr><th scope="row">3,5 kW</th><td><b>579 €</b><small>od 4. 1.: 639 €</small></td><td><b>678 €</b><small>od 4. 1.: 738 €</small></td><td class="hl"><b>1 029 €</b><small>od 4. 1.: 1 129 €</small></td></tr></tbody></table>
   <p class="od">Od <b>1 009 €</b> s montážou</p>
   <a class="btn" href="#dopyt" data-svc="klima">Chcem túto klímu</a></div>
 </article><article class="pc">
-  <figure class="pimg"><img src="/img/produkty/gree.svg" alt="Gree Pular" width="400" height="300" loading="lazy"><span class="ill">ilustrácia – nahradíme oficiálnou fotkou výrobcu</span></figure>
+  <figure class="pimg"><img class="prod" src="/img/produkty/gree.webp" alt="Gree Pular" width="800" height="500" loading="lazy"></figure>
   <div class="pbody"><h3>Gree Pular</h3><p class="tag">Stredná trieda</p>
   <table class="pt"><thead><tr><th>Výkon</th><th>Samotná klíma</th><th>So setom</th><th>S montážou</th></tr></thead><tbody><tr><th scope="row">2,7 kW</th><td><b>659 €</b><small>od 4. 1.: 719 €</small></td><td><b>758 €</b><small>od 4. 1.: 818 €</small></td><td class="hl"><b>1 109 €</b><small>od 4. 1.: 1 219 €</small></td></tr><tr><th scope="row">3,2 kW</th><td><b>719 €</b><small>od 4. 1.: 789 €</small></td><td><b>818 €</b><small>od 4. 1.: 888 €</small></td><td class="hl"><b>1 169 €</b><small>od 4. 1.: 1 279 €</small></td></tr></tbody></table>
   <p class="od">Od <b>1 109 €</b> s montážou</p>
   <a class="btn" href="#dopyt" data-svc="klima">Chcem túto klímu</a></div>
 </article><article class="pc">
-  <figure class="pimg"><img src="/img/produkty/emperor.svg" alt="Inventor Emperor" width="400" height="300" loading="lazy"><span class="ill">ilustrácia – nahradíme oficiálnou fotkou výrobcu</span></figure>
+  <figure class="pimg"><img class="prod" src="/img/produkty/emperor.webp" alt="Inventor Emperor" width="800" height="500" loading="lazy"></figure>
   <div class="pbody"><h3>Inventor Emperor</h3><p class="tag">Prémiový dizajn</p>
   <table class="pt"><thead><tr><th>Výkon</th><th>Samotná klíma</th><th>So setom</th><th>S montážou</th></tr></thead><tbody><tr><th scope="row">2,5 kW</th><td><b>819 €</b><small>od 4. 1.: 899 €</small></td><td><b>918 €</b><small>od 4. 1.: 998 €</small></td><td class="hl"><b>1 269 €</b><small>od 4. 1.: 1 399 €</small></td></tr><tr><th scope="row">3,5 kW</th><td><b>849 €</b><small>od 4. 1.: 929 €</small></td><td><b>948 €</b><small>od 4. 1.: 1 028 €</small></td><td class="hl"><b>1 299 €</b><small>od 4. 1.: 1 429 €</small></td></tr></tbody></table>
   <p class="od">Od <b>1 269 €</b> s montážou</p>
@@ -111,17 +113,17 @@
   <h2>Solárne klimatizácie Shinson</h2>
   <p class="lead">Hybridná klimatizácia napájaná priamo zo solárnych panelov. Cez deň chladí zo slnka, v noci zo siete. Ceny sú s montážou klímy aj panelov.</p>
   <div class="grid"><article class="pc">
-  <figure class="pimg"><img src="/img/produkty/shinson.svg" alt="Shinson 3,5 kW" width="400" height="300" loading="lazy"><span class="ill">ilustrácia – nahradíme oficiálnou fotkou výrobcu</span></figure>
+  <figure class="pimg"><img class="prod" src="/img/produkty/shinson.webp" alt="Shinson 3,5 kW" width="800" height="500" loading="lazy"></figure>
   <div class="pbody"><h3>Shinson 3,5 kW</h3><p class="tag">Solárna klimatizácia AC/DC</p><ul class="pl"><li>Klimatizácia + solárne panely</li><li>Cez deň zo slnka, v noci zo siete</li></ul>
   <div class="pz"><b>2 290 €</b><small>zavádzacia cena</small></div><div class="pb">od 4. 1. 2027: 2 590 €</div>
   <a class="btn" href="#dopyt" data-svc="solklima">Mám záujem</a></div>
 </article><article class="pc">
-  <figure class="pimg"><img src="/img/produkty/shinson.svg" alt="Shinson 5 kW" width="400" height="300" loading="lazy"><span class="ill">ilustrácia – nahradíme oficiálnou fotkou výrobcu</span></figure>
+  <figure class="pimg"><img class="prod" src="/img/produkty/shinson.webp" alt="Shinson 5 kW" width="800" height="500" loading="lazy"></figure>
   <div class="pbody"><h3>Shinson 5 kW</h3><p class="tag">Pre väčšie miestnosti</p><ul class="pl"><li>Klimatizácia + solárne panely</li><li>Cez deň zo slnka, v noci zo siete</li></ul>
   <div class="pz"><b>2 590 €</b><small>zavádzacia cena</small></div><div class="pb">od 4. 1. 2027: 2 890 €</div>
   <a class="btn" href="#dopyt" data-svc="solklima">Mám záujem</a></div>
 </article><article class="pc">
-  <figure class="pimg"><img src="/img/produkty/shinson.svg" alt="Shinson 3,5 kW + ohrev vody" width="400" height="300" loading="lazy"><span class="ill">ilustrácia – nahradíme oficiálnou fotkou výrobcu</span></figure>
+  <figure class="pimg"><img class="prod" src="/img/produkty/shinson.webp" alt="Shinson 3,5 kW + ohrev vody" width="800" height="500" loading="lazy"></figure>
   <div class="pbody"><h3>Shinson 3,5 kW + ohrev vody</h3><p class="tag">Klíma aj teplá voda zo slnka</p><ul class="pl"><li>Klimatizácia + solárne panely</li><li>Solárny ohrev vody Sun Money Saver 2,5 kW</li></ul>
   <div class="pz"><b>3 590 €</b><small>zavádzacia cena</small></div><div class="pb">od 4. 1. 2027: 3 890 €</div>
   <a class="btn" href="#dopyt" data-svc="solklima">Mám záujem</a></div>
@@ -131,7 +133,7 @@
 <section id="tc"><div class="wrap">
   <h2>Tepelné čerpadlá</h2>
   <div class="grid"><article class="pc">
-  <figure class="pimg"><img src="/img/produkty/tepelne-cerpadlo.svg" alt="Kensol KTM 8–10 kW" width="400" height="300" loading="lazy"><span class="ill">ilustrácia – nahradíme oficiálnou fotkou výrobcu</span></figure>
+  <figure class="pimg"><img class="prod" src="/img/produkty/kensol.webp" alt="Kensol KTM 8–10 kW" width="800" height="500" loading="lazy"></figure>
   <div class="pbody"><h3>Kensol KTM 8–10 kW</h3><p class="tag">Vzduch-voda, monoblok</p><ul class="pl"><li>S montážou a zásobníkom teplej vody</li><li>Napojenie na existujúce kúrenie</li><li>6 kW a 14 kW na vyžiadanie</li></ul>
   <div class="pz"><b>7 990 €</b><small>zavádzacia cena</small></div><div class="pb">od 4. 1. 2027: 8 890 €</div>
   <a class="btn" href="#dopyt" data-svc="tc">Chcem ponuku na TČ</a></div>
@@ -143,22 +145,22 @@
   <h2>Fotovoltika na kľúč</h2>
   <p class="lead">Stavíme na hybridných meničoch GoodWe a batériách Dyness, panely podľa dostupnosti.</p>
   <div class="grid"><article class="pc">
-  <figure class="pimg"><img src="/img/produkty/fve-5.svg" alt="FVE 5 kWp" width="400" height="300" loading="lazy"><span class="ill">ilustrácia – nahradíme oficiálnou fotkou výrobcu</span></figure>
+  <figure class="pimg"><img class="prod" src="/img/produkty/goodwe.webp" alt="FVE 5 kWp" width="800" height="500" loading="lazy"></figure>
   <div class="pbody"><h3>FVE 5 kWp</h3><p class="tag">1-fázový hybrid</p><ul class="pl"><li>11 panelov + menič GoodWe GW5000-ES</li><li>Ročná výroba cca 5 500 kWh</li></ul>
   <div class="pz"><b>5 990 €</b><small>zavádzacia cena</small></div><div class="pb">od 4. 1. 2027: 6 690 €</div>
   <a class="btn" href="#dopyt" data-svc="fve">Chcem ponuku na FVE</a></div>
 </article><article class="pc">
-  <figure class="pimg"><img src="/img/produkty/fve-8.svg" alt="FVE 8 kWp" width="400" height="300" loading="lazy"><span class="ill">ilustrácia – nahradíme oficiálnou fotkou výrobcu</span></figure>
+  <figure class="pimg"><img class="prod" src="/img/produkty/goodwe.webp" alt="FVE 8 kWp" width="800" height="500" loading="lazy"></figure>
   <div class="pbody"><h3>FVE 8 kWp</h3><p class="tag">3-fázový hybrid</p><ul class="pl"><li>18 panelov + menič GoodWe GW8KN-ET</li><li>Ročná výroba cca 8 800 kWh</li></ul>
   <div class="pz"><b>7 290 €</b><small>zavádzacia cena</small></div><div class="pb">od 4. 1. 2027: 7 990 €</div>
   <a class="btn" href="#dopyt" data-svc="fve">Chcem ponuku na FVE</a></div>
 </article><article class="pc">
-  <figure class="pimg"><img src="/img/produkty/fve-10.svg" alt="FVE 10 kWp" width="400" height="300" loading="lazy"><span class="ill">ilustrácia – nahradíme oficiálnou fotkou výrobcu</span></figure>
+  <figure class="pimg"><img class="prod" src="/img/produkty/goodwe.webp" alt="FVE 10 kWp" width="800" height="500" loading="lazy"></figure>
   <div class="pbody"><h3>FVE 10 kWp</h3><p class="tag">Najčastejšia voľba pre rodinný dom</p><ul class="pl"><li>22 panelov + menič GoodWe GW10KN-ET</li><li>Ročná výroba cca 11 000 kWh</li></ul>
   <div class="pz"><b>7 990 €</b><small>zavádzacia cena</small></div><div class="pb">od 4. 1. 2027: 8 890 €</div>
   <a class="btn" href="#dopyt" data-svc="fve">Chcem ponuku na FVE</a></div>
 </article><article class="pc">
-  <figure class="pimg"><img src="/img/produkty/fve-10-bat.svg" alt="FVE 10 kWp + batéria" width="400" height="300" loading="lazy"><span class="ill">ilustrácia – nahradíme oficiálnou fotkou výrobcu</span></figure>
+  <figure class="pimg"><img class="prod" src="/img/produkty/dyness.webp" alt="FVE 10 kWp + batéria" width="800" height="500" loading="lazy"></figure>
   <div class="pbody"><h3>FVE 10 kWp + batéria</h3><p class="tag">Elektrina zo slnka aj večer</p><ul class="pl"><li>22 panelov + GoodWe GW10KN-ET</li><li>Batéria Dyness Tower T10 (10,7 kWh)</li><li>Ročná výroba cca 11 000 kWh</li></ul>
   <div class="pz"><b>11 290 €</b><small>zavádzacia cena</small></div><div class="pb">od 4. 1. 2027: 12 490 €</div>
   <a class="btn" href="#dopyt" data-svc="fve">Chcem ponuku na FVE</a></div>
@@ -174,22 +176,22 @@
   <h2>Batérie Dyness Tower</h2>
   <p class="lead">Ceny s montážou a nastavením. Doplníme aj k existujúcej fotovoltike. V balíku s FVE 10 kWp je batéria T10 výhodnejšia.</p>
   <div class="grid"><article class="pc">
-  <figure class="pimg"><img src="/img/produkty/dyness-t10.svg" alt="Dyness Tower T10" width="400" height="300" loading="lazy"><span class="ill">ilustrácia – nahradíme oficiálnou fotkou výrobcu</span></figure>
+  <figure class="pimg"><img class="prod" src="/img/produkty/dyness.webp" alt="Dyness Tower T10" width="800" height="500" loading="lazy"></figure>
   <div class="pbody"><h3>Dyness Tower T10</h3><p class="tag">Kapacita 10,7 kWh</p><ul class="pl"><li>Montáž a nastavenie v cene</li></ul>
   <div class="pz"><b>4 229 €</b><small>zavádzacia cena</small></div><div class="pb">od 4. 1. 2027: 4 590 €</div>
   <a class="btn" href="#dopyt" data-svc="fve">Mám záujem</a></div>
 </article><article class="pc">
-  <figure class="pimg"><img src="/img/produkty/dyness-t14.svg" alt="Dyness Tower T14" width="400" height="300" loading="lazy"><span class="ill">ilustrácia – nahradíme oficiálnou fotkou výrobcu</span></figure>
+  <figure class="pimg"><img class="prod" src="/img/produkty/dyness.webp" alt="Dyness Tower T14" width="800" height="500" loading="lazy"></figure>
   <div class="pbody"><h3>Dyness Tower T14</h3><p class="tag">Kapacita 14,2 kWh</p><ul class="pl"><li>Montáž a nastavenie v cene</li></ul>
   <div class="pz"><b>5 139 €</b><small>zavádzacia cena</small></div><div class="pb">od 4. 1. 2027: 5 590 €</div>
   <a class="btn" href="#dopyt" data-svc="fve">Mám záujem</a></div>
 </article><article class="pc">
-  <figure class="pimg"><img src="/img/produkty/dyness-t17.svg" alt="Dyness Tower T17" width="400" height="300" loading="lazy"><span class="ill">ilustrácia – nahradíme oficiálnou fotkou výrobcu</span></figure>
+  <figure class="pimg"><img class="prod" src="/img/produkty/dyness.webp" alt="Dyness Tower T17" width="800" height="500" loading="lazy"></figure>
   <div class="pbody"><h3>Dyness Tower T17</h3><p class="tag">Kapacita 17,8 kWh</p><ul class="pl"><li>Montáž a nastavenie v cene</li></ul>
   <div class="pz"><b>6 229 €</b><small>zavádzacia cena</small></div><div class="pb">od 4. 1. 2027: 6 790 €</div>
   <a class="btn" href="#dopyt" data-svc="fve">Mám záujem</a></div>
 </article><article class="pc">
-  <figure class="pimg"><img src="/img/produkty/dyness-t21.svg" alt="Dyness Tower T21" width="400" height="300" loading="lazy"><span class="ill">ilustrácia – nahradíme oficiálnou fotkou výrobcu</span></figure>
+  <figure class="pimg"><img class="prod" src="/img/produkty/dyness.webp" alt="Dyness Tower T21" width="800" height="500" loading="lazy"></figure>
   <div class="pbody"><h3>Dyness Tower T21</h3><p class="tag">Kapacita 21,3 kWh</p><ul class="pl"><li>Montáž a nastavenie v cene</li></ul>
   <div class="pz"><b>7 619 €</b><small>zavádzacia cena</small></div><div class="pb">od 4. 1. 2027: 8 290 €</div>
   <a class="btn" href="#dopyt" data-svc="fve">Mám záujem</a></div>
